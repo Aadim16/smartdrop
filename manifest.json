@@ -1,0 +1,34 @@
+{
+  "manifest_version": 3,
+  "name": "SmartDrop",
+  "version": "0.4.0",
+  "description": "Find the smartest passenger drop-off point along your route.",
+  "minimum_chrome_version": "116",
+  "permissions": [
+    "sidePanel",
+    "storage",
+    "activeTab",
+    "scripting"
+  ],
+  "host_permissions": [
+    "https://www.google.com/maps/*",
+    "https://maps.google.com/*",
+    "https://routing.openstreetmap.de/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://www.google.com/maps/*"],
+      "js": ["overlay.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_title": "Open SmartDrop"
+  },
+  "side_panel": {
+    "default_path": "panel.html"
+  }
+}
